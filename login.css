@@ -1,0 +1,220 @@
+* {
+  font-family: "Poppins", sans-serif; /* Fonte moderna e legível */
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Garante que padding não aumente a largura total dos elementos */
+}
+
+/* --- CONFIGURAÇÃO DO CORPO (TELA INTEIRA) --- */
+body {
+  /* Flexbox para centralizar o formulário exatamente no meio da tela */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  min-height: 100vh; /* Ocupa 100% da altura da visão do navegador */
+  position: relative; /* Necessário para o posicionamento do fundo desfocado */
+  background-color: #40281C; /* Cor de segurança (caso a imagem não carregue) */
+  overflow-x: hidden; /* Evita barra de rolagem horizontal */
+}
+
+/* --- EFEITO DE DESFOQUE NO FUNDO (BLUR) --- */
+/* Usamos ::before para criar uma camada "fantasma" atrás do conteúdo.
+   Isso permite desfocar APENAS a imagem, sem embaçar o texto do login. */
+body::before {
+  content: "";
+  position: fixed; /* Fica fixo mesmo se rolar a página */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* Importante: Joga essa camada para trás do formulário */
+  
+  /* Definição da Imagem de Fundo */
+  background-image: url('../login/image-background.png'); 
+  background-size: cover; /* Ajusta a imagem para cobrir tudo */
+  background-position: center;
+  
+  /* Filtros Visuais */
+  filter: blur(6px); /* O efeito de embaçado */
+  opacity: 0.7; /* Escurece a imagem para melhorar o contraste do texto */
+}
+
+/* --- CONTAINER DO FORMULÁRIO (CARD) --- */
+.container {
+  width: 600px;
+  min-height: 550px;
+  
+  /* Fundo translúcido (efeito vidro escuro) */
+  background-color: rgba(64, 40, 28, 0.85); 
+  color: #FDFBF7; /* Texto na cor Creme */
+  
+  /* Bordas e Arredondamento */
+  border: 2px solid #E8B130; /* Borda Dourada */
+  border-radius: 50px; /* Bordas bem arredondadas */
+  padding: 50px 60px; /* Espaçamento interno */
+  
+  /* Efeitos de Profundidade */
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.5); /* Sombra projetada */
+  backdrop-filter: blur(5px); /* Desfoque adicional estilo "vidro fosco" */
+}
+
+/* Área da Logo */
+.logo {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 24px; /* Espaço entre a logo e os inputs */
+}
+
+/* --- CAMPOS DE ENTRADA (INPUTS) --- */
+.input-box {
+  position: relative; /* Necessário para posicionar o ícone dentro dele */
+  width: 100%;
+  height: 90px; /* Altura total reservada para o campo + margem */
+  margin: 15px 0 0 0;
+}
+
+/* Estilo da caixa de texto onde o usuário digita */
+.input-box input {
+  width: 100%;
+  height: 75%;
+  
+  background-color: rgba(30, 18, 12, 0.6); /* Fundo mais escuro que o container */
+  font-size: 20px;
+  
+  border: 2px solid #E8B130; /* Borda Dourada */
+  outline: none; /* Remove a linha azul padrão do navegador ao clicar */
+  color: #FDFBF7;
+  
+  /* Padding: Cima/Baixo, Direita (maior por causa do ícone), Esquerda */
+  padding: 20px 45px 20px 20px; 
+  border-radius: 17px;
+}
+
+/* Cor do texto de ajuda (Placeholder) */
+.input-box input::placeholder {
+  color: rgba(253, 251, 247, 0.6); /* Creme com transparência */
+}
+
+/* Ícone dentro do Input (Usuário, Cadeado, Olho) */
+.input-box i {
+  position: absolute; /* Solto dentro do pai .input-box */
+  right: 15px; /* Alinhado à direita */
+  top: 23%; /* Centralizado verticalmente */
+  font-size: 25px;
+  cursor: pointer;
+  z-index: 10;
+  color: #E8B130; /* Ícone Dourado */
+}
+
+/* --- LINHA: LEMBRAR DE MIM / ESQUECI A SENHA --- */
+.remenber {
+  display: flex;
+  justify-content: space-between; /* Joga um item para cada ponta */
+  padding-left: 3px;
+  padding-right: 5px;
+  margin-bottom: 25px;
+  font-size: 20px;
+  text-decoration: none;
+  cursor: pointer;
+  vertical-align: middle;
+  color: #FDFBF7;
+}
+
+/* Checkbox customizado */
+input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  vertical-align: text-top;
+  accent-color: #E8B130; /* Cor de fundo do check quando marcado */
+}
+
+/* Link "Esqueci a senha" */
+.remenber a {
+  text-decoration: none;
+  color: #E8B130;
+  font-weight: 500;
+}
+
+.remenber a:hover {
+  text-decoration: underline; /* Sublinha ao passar o mouse */
+}
+
+/* --- BOTÃO DE LOGIN --- */
+.login {
+  width: 100%;
+  height: 80px;
+  font-size: 20px;
+  border-radius: 50px; /* Botão arredondado (pílula) */
+  
+  /* Estado Normal: Fundo Dourado, Texto Marrom */
+  background-color: #E8B130; 
+  color: #40281C; 
+  
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  margin-top: 10px;
+  transition: 0.3s; /* Suaviza a animação de hover */
+}
+
+/* Efeito ao passar o mouse no botão */
+.login:hover {
+  background-color: transparent; /* Fica transparente */
+  border: 2px solid #E8B130; /* Ganha borda */
+  color: #E8B130; /* Texto vira dourado */
+}
+
+/* --- LINK CADASTRE-SE --- */
+.register {
+  font-size: 20px;
+  text-align: center;
+  margin: 20px 0 15px;
+  color: #FDFBF7;
+}
+
+.register a {
+  text-decoration: none;
+  color: #E8B130;
+  font-weight: 600;
+}
+
+.register a:hover {
+  text-decoration: underline;
+}
+
+/* Mensagem de Erro (JavaScript) */
+.error-text {
+    color: #ff6b6b; /* Vermelho claro para alertar erro */
+    font-size: 14px;
+    margin-top: 5px;
+    text-align: center;
+}
+
+/* ESTILOS ESPECÍFICOS - TELA "ESQUECI A SENHA"*/
+
+/* 1. Ajuste de altura para telas com pouco conteúdo (evita container gigante vazio) */
+.container-short {
+  min-height: auto;
+  height: auto;
+  padding-bottom: 50px;
+}
+
+/* 2. Estilo do Texto de Instrução (Título H4) */
+.text-instruction h4 {
+  padding-top: 100px; /* Espaço grande no topo */
+  text-align: center;
+  color: #E8B130;
+  font-size: 20px;
+  margin-bottom: 25px;
+  line-height: 1.4;
+  padding: 0 10px;
+}
+
+/* 3. Ícone de voltar (Alinhamento) */
+.register i {
+  vertical-align: middle;
+  margin-right: 5px;
+}
